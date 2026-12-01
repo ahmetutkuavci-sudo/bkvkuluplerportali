@@ -1,0 +1,117 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // This security rules file assumes the following data structures:
+    //
+    // Collection: portal_clubs
+    // Document ID: auto-generated or custom club slug
+    // Fields:
+    //   - name: string (required, 1..100 chars) - Club display name
+    //   - url: string (required, 8..500 chars, starts with https:// or http://) - Target club app URL
+    //   - description: string (optional, 0..300 chars) - Short club description
+    //   - category: string (optional, 0..60 chars) - Club category label
+    //   - icon: string (optional, 0..300 chars) - Emoji or icon URL/identifier
+    //   - active: bool (required) - Whether the club link is active in the portal
+    //   - order: number (required) - Sort order for display
+    //   - updatedAt: timestamp (required) - Last update timestamp
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user is a portal admin.
+    // In this dedicated project (bkvkuluplerportali), only Email/Password is enabled
+    // with manually created Firebase Console admin accounts (students do not log in).
+    // Manually created Console users have `email_verified == false` by default, so we
+    // check `isAuthenticated()` without requiring `email_verified == true`.
+    // Optional: if you ever enable public signups, restrict by email allowlist:
+    //   return isAuthenticated() && request.auth.token.email in ['admin@example.com'];
+    function isAdmin() {
+      return isAuthenticated();
+    }
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate string length
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+             request.resource.data[field].size() >= minLen &&
+             request.resource.data[field].size() <= maxLen;
+    }
+
+    // Validate optional string (if present, must be string and within length)
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+             (request.resource.data[field] is string &&
+              request.resource.data[field].size() >= minLen &&
+              request.resource.data[field].size() <= maxLen);
+    }
+
+    // Validate URL format (must start with https:// or http://)
+    function isValidUrl(url) {
+      return url is string &&
+             (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidPortalClub() {
+      let data = request.resource.data;
+      return hasOnlyAllowedFields([
+               'name', 'url', 'description', 'category',
+               'icon', 'active', 'order', 'updatedAt'
+             ]) &&
+             hasRequiredFields(['name', 'url', 'active', 'order', 'updatedAt']) &&
+             validStringLength('name', 1, 100) &&
+             isValidUrl(data.url) &&
+             validStringLength('url', 8, 500) &&
+             isValidOptionalString('description', 0, 300) &&
+             isValidOptionalString('category', 0, 60) &&
+             isValidOptionalString('icon', 0, 300) &&
+             data.active is bool &&
+             data.order is number &&
+             data.updatedAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Central Club Portal links:
+    // - Publicly readable so students can access club links without logging in.
+    // - Writable only by authenticated portal admins with strict schema and size validation.
+    match /portal_clubs/{clubId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidPortalClub();
+      allow update: if isAdmin() && isValidPortalClub();
+      allow delete: if isAdmin();
+    }
+
+    // Default deny all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

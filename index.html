@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BKV Kulüpler Portalı</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <meta name="description" content="BKV öğrenci kulüplerinin yönetim yazılımlarına tek noktadan hızlı erişim portalı." />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-muted: #f1f2f5;
+      --text: #2d3138;
+      --text-muted: #6c737f;
+      --border: #e5e7eb;
+      --primary: #c8323c;
+      --primary-hover: #a8242d;
+      --primary-soft: #fce8ea;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --shadow: 0 2px 10px rgba(24, 28, 36, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 20px;
+      flex: 1;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(200, 50, 60, 0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--surface-muted);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: transparent;
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .search-bar {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 13px 16px 13px 42px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      box-shadow: var(--shadow);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-bar input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-bar input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+
+    .quick-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quick-banner[hidden] {
+      display: none;
+    }
+
+    .quick-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .quick-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+
+    .quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .auto-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .auto-toggle input {
+      accent-color: var(--primary);
+    }
+
+    .admin-bar {
+      background: var(--surface);
+      border: 1px dashed var(--primary);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .admin-bar[hidden] {
+      display: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+      box-shadow: 0 6px 18px rgba(24, 28, 36, 0.08);
+    }
+
+    .card.inactive {
+      opacity: 0.65;
+      border-style: dashed;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .club-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .club-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .club-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .club-cat {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .club-name {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .club-desc {
+      margin: 5px 0 0;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .admin-card-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 22px;
+      width: min(460px, calc(100vw - 24px));
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    dialog::backdrop {
+      background: rgba(17, 24, 39, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    dialog h2 {
+      margin: 0 0 14px;
+      font-size: 1.12rem;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 72px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.84rem;
+      margin-top: 8px;
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">K</div>
+        <div>
+          <h1>BKV Kulüpler Portalı</h1>
+          <p>Üye olduğunuz kulübü seçin, doğrudan yönetim sistemine geçin.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnAdminLogin" class="btn" type="button">Yönetici Girişi</button>
+        <button id="btnAdminLogout" class="btn" type="button" hidden>Çıkış Yap</button>
+      </div>
+    </header>
+
+    <div id="adminBar" class="admin-bar" hidden>
+      <div>
+        <strong>Yönetici Modu Aktif</strong>
+        <span id="adminEmailLabel" class="status-pill"></span>
+      </div>
+      <button id="btnAddClub" class="btn btn-primary btn-sm" type="button">+ Yeni Kulüp Ekle</button>
+    </div>
+
+    <section id="quickBanner" class="quick-banner" hidden aria-live="polite">
+      <div class="quick-info">
+        <span class="quick-label">Son Ziyaret Ettiğiniz Kulüp</span>
+        <strong id="quickClubName"></strong>
+        <span id="redirectCountdown" class="status-pill" hidden></span>
+      </div>
+      <div class="quick-actions">
+        <label class="auto-toggle">
+          <input id="chkAutoRedirect" type="checkbox" />
+          Bir dahaki sefere otomatik yönlendir
+        </label>
+        <button id="btnCancelRedirect" class="btn btn-sm" type="button" hidden>İptal</button>
+        <a id="btnQuickGo" class="btn btn-primary btn-sm" href="#">Hızlı Giriş →</a>
+      </div>
+    </section>
+
+    <div class="search-bar">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input id="searchInput" type="search" placeholder="Ara (Ctrl+/)" aria-label="Kulüp ara" />
+    </div>
+
+    <main>
+      <div id="clubGrid" class="grid" aria-live="polite"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <p id="emptyText">Henüz kayıtlı kulüp bulunmuyor.</p>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    Öğrenciler için giriş gerekmez — kulübünüzü seçerek yazılıma geçebilirsiniz.
+  </footer>
+
+  <!-- Yönetici Giriş Modalı -->
+  <dialog id="loginDialog">
+    <form id="loginForm">
+      <h2>Yönetici Girişi</h2>
+      <p class="status-pill" style="margin-top:-6px;margin-bottom:14px;">
+        Kulüp linklerini eklemek ve düzenlemek için yönetici hesabınızla giriş yapın.
+      </p>
+      <div class="field">
+        <label for="loginEmail">E-posta</label>
+        <input id="loginEmail" type="email" required autocomplete="email" placeholder="yonetici@okul.edu.tr" />
+      </div>
+      <div class="field">
+        <label for="loginPassword">Şifre</label>
+        <input id="loginPassword" type="password" required autocomplete="current-password" />
+      </div>
+      <div id="loginError" class="error-msg" hidden></div>
+      <div class="dialog-actions">
+        <button id="btnCloseLogin" class="btn" type="button">Vazgeç</button>
+        <button class="btn btn-primary" type="submit">Giriş Yap</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Kulüp Ekle / Düzenle Modalı -->
+  <dialog id="clubDialog">
+    <form id="clubForm">
+      <h2 id="clubDialogTitle">Yeni Kulüp Ekle</h2>
+      <input id="clubDocId" type="hidden" />
+      <div class="field">
+        <label for="clubName">Kulüp Adı *</label>
+        <input id="clubName" type="text" required maxlength="100" placeholder="Örn: BKV Sürdürülebilir Tarım Kulübü" />
+      </div>
+      <div class="field">
+        <label for="clubUrl">Yazılım Linki (URL) *</label>
+        <input id="clubUrl" type="url" required maxlength="500" placeholder="https://tarim-kulubu.web.app" />
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="clubCategory">Kategori / Alan</label>
+          <input id="clubCategory" type="text" maxlength="60" placeholder="Örn: Tarım &amp; Çevre" />
+        </div>
+        <div class="field">
+          <label for="clubIcon">Emoji veya Logo URL</label>
+          <input id="clubIcon" type="text" maxlength="300" placeholder="🌱 veya https://..." />
+        </div>
+      </div>
+      <div class="field">
+        <label for="clubDesc">Kısa Açıklama</label>
+        <textarea id="clubDesc" maxlength="300" placeholder="Öğrencilerin göreceği kısa açıklama..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="clubOrder">Sıra No</label>
+          <input id="clubOrder" type="number" value="10" min="0" max="9999" />
+        </div>
+        <div class="field" style="display:flex;align-items:center;padding-top:22px;">
+          <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">
+            <input id="clubActive" type="checkbox" checked style="width:auto;accent-color:var(--primary);" />
+            Öğrencilere Göster (Aktif)
+          </label>
+        </div>
+      </div>
+      <div id="clubError" class="error-msg" hidden></div>
+      <div class="dialog-actions">
+        <button id="btnCloseClub" class="btn" type="button">Vazgeç</button>
+        <button class="btn btn-primary" type="submit">Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      orderBy,
+      onSnapshot,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDMm7a0xvhuEg-IBfVihqji4g_P4SNNgD0",
+      authDomain: "bkvkuluplerportali.firebaseapp.com",
+      projectId: "bkvkuluplerportali",
+      storageBucket: "bkvkuluplerportali.firebasestorage.app",
+      messagingSenderId: "928391473459",
+      appId: "1:928391473459:web:bce350bfb0794ef4547646"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const CLUBS_COLLECTION = "portal_clubs";
+    const LS_LAST_CLUB = "bkv_portal_last_club";
+    const LS_AUTO_REDIRECT = "bkv_portal_auto_redirect";
+
+    let allClubs = [];
+    let currentUser = null;
+    let redirectTimer = null;
+
+    const els = {
+      clubGrid: document.getElementById("clubGrid"),
+      emptyState: document.getElementById("emptyState"),
+      emptyText: document.getElementById("emptyText"),
+      searchInput: document.getElementById("searchInput"),
+      btnAdminLogin: document.getElementById("btnAdminLogin"),
+      btnAdminLogout: document.getElementById("btnAdminLogout"),
+      adminBar: document.getElementById("adminBar"),
+      adminEmailLabel: document.getElementById("adminEmailLabel"),
+      btnAddClub: document.getElementById("btnAddClub"),
+      quickBanner: document.getElementById("quickBanner"),
+      quickClubName: document.getElementById("quickClubName"),
+      btnQuickGo: document.getElementById("btnQuickGo"),
+      chkAutoRedirect: document.getElementById("chkAutoRedirect"),
+      redirectCountdown: document.getElementById("redirectCountdown"),
+      btnCancelRedirect: document.getElementById("btnCancelRedirect"),
+      loginDialog: document.getElementById("loginDialog"),
+      loginForm: document.getElementById("loginForm"),
+      loginEmail: document.getElementById("loginEmail"),
+      loginPassword: document.getElementById("loginPassword"),
+      loginError: document.getElementById("loginError"),
+      btnCloseLogin: document.getElementById("btnCloseLogin"),
+      clubDialog: document.getElementById("clubDialog"),
+      clubDialogTitle: document.getElementById("clubDialogTitle"),
+      clubForm: document.getElementById("clubForm"),
+      clubDocId: document.getElementById("clubDocId"),
+      clubName: document.getElementById("clubName"),
+      clubUrl: document.getElementById("clubUrl"),
+      clubCategory: document.getElementById("clubCategory"),
+      clubIcon: document.getElementById("clubIcon"),
+      clubDesc: document.getElementById("clubDesc"),
+      clubOrder: document.getElementById("clubOrder"),
+      clubActive: document.getElementById("clubActive"),
+      clubError: document.getElementById("clubError"),
+      btnCloseClub: document.getElementById("btnCloseClub")
+    };
+
+    function sanitizeUrl(raw) {
+      try {
+        const parsed = new URL(String(raw || "").trim());
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+          return parsed.href;
+        }
+      } catch {
+        return null;
+      }
+      return null;
+    }
+
+    function saveLastClub(club) {
+      const safe = sanitizeUrl(club.url);
+      if (!safe) return;
+      localStorage.setItem(
+        LS_LAST_CLUB,
+        JSON.stringify({ id: club.id, name: club.name, url: safe })
+      );
+    }
+
+    function cancelAutoRedirect() {
+      if (redirectTimer) {
+        clearInterval(redirectTimer);
+        redirectTimer = null;
+      }
+      els.redirectCountdown.hidden = true;
+      els.btnCancelRedirect.hidden = true;
+    }
+
+    function setupQuickBanner() {
+      const raw = localStorage.getItem(LS_LAST_CLUB);
+      if (!raw) {
+        els.quickBanner.hidden = true;
+        return;
+      }
+
+      let saved;
+      try {
+        saved = JSON.parse(raw);
+      } catch {
+        els.quickBanner.hidden = true;
+        return;
+      }
+
+      const match = allClubs.find((c) => c.id === saved.id && c.active !== false);
+      const targetUrl = sanitizeUrl(match ? match.url : saved.url);
+      const targetName = match ? match.name : saved.name;
+
+      if (!targetUrl || !targetName) {
+        els.quickBanner.hidden = true;
+        return;
+      }
+
+      els.quickClubName.textContent = targetName;
+      els.btnQuickGo.href = targetUrl;
+      els.quickBanner.hidden = false;
+
+      const autoEnabled = localStorage.getItem(LS_AUTO_REDIRECT) === "true";
+      els.chkAutoRedirect.checked = autoEnabled;
+
+      if (autoEnabled && !currentUser && !redirectTimer) {
+        let seconds = 2;
+        els.redirectCountdown.textContent = `${seconds} saniye içinde yönlendiriliyor...`;
+        els.redirectCountdown.hidden = false;
+        els.btnCancelRedirect.hidden = false;
+
+        redirectTimer = setInterval(() => {
+          seconds -= 1;
+          if (seconds <= 0) {
+            cancelAutoRedirect();
+            window.location.href = targetUrl;
+          } else {
+            els.redirectCountdown.textContent = `${seconds} saniye içinde yönlendiriliyor...`;
+          }
+        }, 1000);
+      }
+    }
+
+    function createIconNode(iconValue) {
+      const wrap = document.createElement("div");
+      wrap.className = "club-icon";
+      const safeImg = sanitizeUrl(iconValue);
+      if (safeImg) {
+        const img = document.createElement("img");
+        img.src = safeImg;
+        img.alt = "";
+        img.loading = "lazy";
+        wrap.appendChild(img);
+      } else {
+        wrap.textContent = (iconValue && String(iconValue).trim()) || "🏛️";
+      }
+      return wrap;
+    }
+
+    function renderClubs() {
+      const term = els.searchInput.value.trim().toLocaleLowerCase("tr-TR");
+      const visible = allClubs.filter((club) => {
+        if (!currentUser && club.active === false) return false;
+        if (!term) return true;
+        const haystack = `${club.name || ""} ${club.category || ""} ${club.description || ""}`.toLocaleLowerCase("tr-TR");
+        return haystack.includes(term);
+      });
+
+      els.clubGrid.replaceChildren();
+
+      if (visible.length === 0) {
+        els.emptyText.textContent = term
+          ? `"${els.searchInput.value.trim()}" ile eşleşen kulüp bulunamadı.`
+          : "Henüz kayıtlı kulüp bulunmuyor.";
+        els.emptyState.hidden = false;
+        return;
+      }
+
+      els.emptyState.hidden = true;
+
+      for (const club of visible) {
+        const safeUrl = sanitizeUrl(club.url);
+        if (!safeUrl) continue;
+
+        const card = document.createElement("article");
+        card.className = club.active === false ? "card inactive" : "card";
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+        top.appendChild(createIconNode(club.icon));
+
+        const meta = document.createElement("div");
+        meta.className = "club-meta";
+
+        if (club.category) {
+          const cat = document.createElement("span");
+          cat.className = "club-cat";
+          cat.textContent = club.category;
+          meta.appendChild(cat);
+        }
+
+        const title = document.createElement("h2");
+        title.className = "club-name";
+        title.textContent = club.name;
+        meta.appendChild(title);
+
+        if (club.description) {
+          const desc = document.createElement("p");
+          desc.className = "club-desc";
+          desc.textContent = club.description;
+          meta.appendChild(desc);
+        }
+
+        top.appendChild(meta);
+        card.appendChild(top);
+
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+
+        const goLink = document.createElement("a");
+        goLink.className = "btn btn-primary btn-sm";
+        goLink.href = safeUrl;
+        goLink.textContent = "Sisteme Git →";
+        goLink.addEventListener("click", () => saveLastClub(club));
+        footer.appendChild(goLink);
+
+        if (currentUser) {
+          const adminBtns = document.createElement("div");
+          adminBtns.className = "admin-card-actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-sm";
+          editBtn.textContent = "Düzenle";
+          editBtn.addEventListener("click", () => openClubModal(club));
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger btn-sm";
+          delBtn.textContent = "Sil";
+          delBtn.addEventListener("click", () => handleDeleteClub(club));
+
+          adminBtns.append(editBtn, delBtn);
+          footer.appendChild(adminBtns);
+        }
+
+        card.appendChild(footer);
+        els.clubGrid.appendChild(card);
+      }
+    }
+
+    function openClubModal(club = null) {
+      els.clubError.hidden = true;
+      if (club) {
+        els.clubDialogTitle.textContent = "Kulübü Düzenle";
+        els.clubDocId.value = club.id;
+        els.clubName.value = club.name || "";
+        els.clubUrl.value = club.url || "";
+        els.clubCategory.value = club.category || "";
+        els.clubIcon.value = club.icon || "";
+        els.clubDesc.value = club.description || "";
+        els.clubOrder.value = club.order ?? 10;
+        els.clubActive.checked = club.active !== false;
+      } else {
+        els.clubDialogTitle.textContent = "Yeni Kulüp Ekle";
+        els.clubForm.reset();
+        els.clubDocId.value = "";
+        els.clubOrder.value = 10;
+        els.clubActive.checked = true;
+      }
+      els.clubDialog.showModal();
+    }
+
+    async function handleDeleteClub(club) {
+      if (!confirm(`"${club.name}" kulübünü portaldan silmek istediğinize emin misiniz?`)) {
+        return;
+      }
+      try {
+        await deleteDoc(doc(db, CLUBS_COLLECTION, club.id));
+      } catch (err) {
+        alert("Silme yetkiniz yok veya bir hata oluştu: " + err.message);
+      }
+    }
+
+    for (const dlg of [els.loginDialog, els.clubDialog]) {
+      dlg.addEventListener("click", (e) => {
+        if (e.target === dlg) dlg.close();
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "/") {
+        e.preventDefault();
+        els.searchInput.focus();
+      }
+    });
+
+    els.btnAdminLogin.addEventListener("click", () => {
+      cancelAutoRedirect();
+      els.loginError.hidden = true;
+      els.loginForm.reset();
+      els.loginDialog.showModal();
+    });
+
+    els.btnCloseLogin.addEventListener("click", () => els.loginDialog.close());
+    els.btnCloseClub.addEventListener("click", () => els.clubDialog.close());
+    els.btnAddClub.addEventListener("click", () => openClubModal(null));
+    els.searchInput.addEventListener("input", renderClubs);
+
+    els.chkAutoRedirect.addEventListener("change", () => {
+      localStorage.setItem(LS_AUTO_REDIRECT, String(els.chkAutoRedirect.checked));
+      if (!els.chkAutoRedirect.checked) cancelAutoRedirect();
+    });
+
+    els.btnCancelRedirect.addEventListener("click", () => {
+      cancelAutoRedirect();
+      els.chkAutoRedirect.checked = false;
+      localStorage.setItem(LS_AUTO_REDIRECT, "false");
+    });
+
+    els.btnAdminLogout.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    els.loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      els.loginError.hidden = true;
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          els.loginEmail.value.trim(),
+          els.loginPassword.value
+        );
+        els.loginDialog.close();
+      } catch (err) {
+        els.loginError.textContent = "Giriş başarısız: E-posta veya şifre hatalı.";
+        els.loginError.hidden = false;
+      }
+    });
+
+    els.clubForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      els.clubError.hidden = true;
+
+      const safeUrl = sanitizeUrl(els.clubUrl.value);
+      if (!safeUrl) {
+        els.clubError.textContent = "Geçerli bir https:// veya http:// adresi girin.";
+        els.clubError.hidden = false;
+        return;
+      }
+
+      const payload = {
+        name: els.clubName.value.trim(),
+        url: safeUrl,
+        category: els.clubCategory.value.trim(),
+        icon: els.clubIcon.value.trim(),
+        description: els.clubDesc.value.trim(),
+        order: Number(els.clubOrder.value) || 10,
+        active: els.clubActive.checked,
+        updatedAt: serverTimestamp()
+      };
+
+      const docId = els.clubDocId.value;
+      try {
+        if (docId) {
+          await updateDoc(doc(db, CLUBS_COLLECTION, docId), payload);
+        } else {
+          await addDoc(collection(db, CLUBS_COLLECTION), payload);
+        }
+        els.clubDialog.close();
+      } catch (err) {
+        els.clubError.textContent = "Kaydedilemedi (yetki hatası olabilir): " + err.message;
+        els.clubError.hidden = false;
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        cancelAutoRedirect();
+        els.btnAdminLogin.hidden = true;
+        els.btnAdminLogout.hidden = false;
+        els.adminBar.hidden = false;
+        els.adminEmailLabel.textContent = `(${user.email || "Yetkili"})`;
+      } else {
+        els.btnAdminLogin.hidden = false;
+        els.btnAdminLogout.hidden = true;
+        els.adminBar.hidden = true;
+      }
+      renderClubs();
+    });
+
+    const clubsQuery = query(collection(db, CLUBS_COLLECTION), orderBy("order", "asc"));
+    onSnapshot(
+      clubsQuery,
+      (snapshot) => {
+        allClubs = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderClubs();
+        setupQuickBanner();
+      },
+      (err) => {
+        els.emptyText.textContent = "Kulüp listesi yüklenemedi: " + err.message;
+        els.emptyState.hidden = false;
+      }
+    );
+  </script>
+</body>
+</html>
