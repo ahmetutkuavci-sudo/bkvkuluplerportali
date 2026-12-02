@@ -28,6 +28,11 @@
       box-sizing: border-box;
     }
 
+    /* display:inline-flex gibi kurallar hidden özelliğini ezmesin */
+    [hidden] {
+      display: none !important;
+    }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
